@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Gửi Phương Anh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+
+        .page.hidden {
+            opacity: 0;
+            transform: translateX(100%);
+            position: absolute;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .page.prev {
+            opacity: 0;
+            transform: translateX(-100%);
+            position: absolute;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        /* Trang 1 - Giới thiệu */
+        .page-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .page-1 h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-1 .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            text-align: center;
+        }
+
+        .heart-large {
+            font-size: 5em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 30px 0;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Trang 2 - Thư tỏ tình */
+        .page-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .letter-container {
+            background: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .letter-header h2 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .name-highlight {
+            color: #f5576c;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .letter-content {
+            line-height: 2;
+            color: #333;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .letter-content .greeting {
+            font-weight: bold;
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-indent: 0;
+        }
+
+        .letter-content .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: #764ba2;
+            font-size: 1.2em;
+        }
+
+        .heart {
+            color: #ff6b9d;
+            font-size: 1.3em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* Trang 3 - Lý do yêu */
+        .page-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .reasons-container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .reasons-container h2 {
+            font-size: 3em;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .reason-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .reason-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .reason-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .reason-card:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .reason-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .reason-card p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        /* Trang 4 - Kết thúc */
+        .page-4 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .final-message {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .final-message h2 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .final-message p {
+            font-size: 1.5em;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        /* Nút chuyển trang */
+        .nav-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-button:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .nav-button.prev {
+            left: 30px;
+            right: auto;
+        }
+
+        .nav-button.hidden {
+            display: none;
+        }
+
+        /* Điểm chỉ báo trang */
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        .decorative-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #764ba2, transparent);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Điểm chỉ báo trang -->
+    <div class="page-indicator">
+        <div class="indicator-dot active" data-page="0"></div>
+        <div class="indicator-dot" data-page="1"></div>
+        <div class="indicator-dot" data-page="2"></div>
+        <div class="indicator-dot" data-page="3"></div>
+    </div>
+
+    <!-- Trang 1: Giới thiệu -->
+    <div class="page page-1 active">
+        <h1>💌 Thư Gửi Em</h1>
+        <div class="subtitle">Phương Anh yêu dấu</div>
+        <div class="heart-large">❤️</div>
+        <div class="subtitle">Hãy cùng em khám phá những điều anh muốn nói...</div>
+    </div>
+
+    <!-- Trang 2: Thư tỏ tình -->
+    <div class="page page-2 hidden">
+        <div class="letter-container">
+            <div class="letter-header">
+                <h2>Thư Tỏ Tình</h2>
+                <div class="date">Ngày <span id="current-date"></span></div>
+            </div>
+
+            <div class="letter-content">
+                <p class="greeting">Gửi <span class="name-highlight">Phương Anh</span> yêu quý <span
+                        class="heart">❤️</span></p>
+
+                <p>
+                    Khi anh viết những dòng này, trái tim anh đập nhanh hơn bình thường. Có lẽ vì mỗi lần nghĩ về em,
+                    cảm xúc trong anh lại dâng trào như những con sóng biển.
+                </p>
+
+                <p>
+                    Em biết không, từ ngày gặp em, cuộc sống của anh đã thay đổi hoàn toàn. Mỗi ngày trôi qua đều trở
+                    nên
+                    ý nghĩa hơn khi có em bên cạnh. Nụ cười của em như ánh nắng mặt trời, sưởi ấm trái tim anh trong
+                    những
+                    ngày lạnh giá nhất.
+                </p>
+
+                <p>
+                    Tên em - <span class="name-highlight">Phương Anh</span> - nghe thật đẹp và dịu dàng. Mỗi lần gọi tên
+                    em,
+                    anh cảm thấy như có một điều gì đó đặc biệt trong trái tim mình.
+                </p>
+
+                <p>
+                    Anh muốn nói với em rằng, tình cảm anh dành cho em không chỉ là sự thích thú nhất thời, mà là một
+                    tình yêu
+                    sâu sắc, chân thành. Anh muốn cùng em đi qua những chặng đường của cuộc sống, chia sẻ niềm vui và
+                    nỗi buồn,
+                    cùng nhau xây dựng những kỷ niệm đẹp.
+                </p>
+
+                <p>
+                    Em có thể cho anh cơ hội được yêu thương và chăm sóc em không? Anh hứa sẽ làm mọi thứ để em luôn cảm
+                    thấy
+                    hạnh phúc và được yêu thương.
+                </p>
+
+                <div class="decorative-line"></div>
+
+                <p class="signature">
+                    Với tất cả tình yêu,<br>
+                    <strong>Người yêu em</strong> <span class="heart">💕</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang 3: Lý do yêu -->
+    <div class="page page-3 hidden">
+        <div class="reasons-container">
+            <h2>Vì Sao Anh Yêu Em?</h2>
+
+            <div class="reason-card">
+                <h3>💖 Nụ Cười Của Em</h3>
+                <p>Nụ cười của em như ánh nắng ban mai, làm tan chảy mọi lo âu trong lòng anh. Mỗi khi nhìn thấy em
+                    cười,
+                    trái tim anh lại rung động một cách kỳ lạ.</p>
+            </div>
+
+            <div class="reason-card">
+                <h3>✨ Tính Cách Dịu Dàng</h3>
+                <p>Em có một tính cách dịu dàng, ấm áp khiến anh cảm thấy được an toàn và hạnh phúc. Cách em quan tâm
+                    đến
+                    mọi người xung quanh làm anh ngưỡng mộ.</p>
+            </div>
+
+            <div class="reason-card">
+                <h3>🌟 Sự Thông Minh</h3>
+                <p>Em không chỉ xinh đẹp mà còn thông minh, sáng suốt. Những cuộc trò chuyện với em luôn khiến anh học
+                    hỏi
+                    được nhiều điều mới mẻ.</p>
+            </div>
+
+            <div class="reason-card">
+                <h3>💝 Trái Tim Nhân Hậu</h3>
+                <p>Trái tim nhân hậu của em là điều anh yêu quý nhất. Em luôn biết cách làm cho người khác cảm thấy tốt
+                    hơn,
+                    và đó là một phẩm chất quý giá.</p>
+            </div>
+
+            <div class="reason-card">
+                <h3>🌺 Tên Em - Phương Anh</h3>
+                <p>Và cuối cùng, chỉ cần nghe tên em - <span class="name-highlight">Phương Anh</span> - thôi cũng đủ làm
+                    trái tim anh rung động. Em là người đặc biệt nhất trong cuộc đời anh.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trang 4: Kết thúc -->
+    <div class="page page-4 hidden">
+        <div class="final-message">
+            <h2>Em Có Đồng Ý Không?</h2>
+            <p>
+                <span class="name-highlight">Phương Anh</span> yêu quý,<br><br>
+                Anh đã nói hết những gì trong lòng. Em có thể cho anh cơ hội được yêu thương em không?<br><br>
+                Anh sẽ luôn ở đây, chờ đợi câu trả lời của em... <span class="heart">💕</span>
+            </p>
+
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="showYesMessage()">Có, em đồng ý! 💖</button>
+                <button class="btn btn-no" onclick="showNoMessage()">Để em suy nghĩ... 🤔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nút điều hướng -->
+    <button class="nav-button prev hidden" onclick="changePage(-1)">‹</button>
+    <button class="nav-button next" onclick="changePage(1)">›</button>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 4;
+
+        // Hiển thị ngày hiện tại
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = today.toLocaleDateString('vi-VN', options);
+
+        function changePage(direction) {
+            const pages = document.querySelectorAll('.page');
+            const indicators = document.querySelectorAll('.indicator-dot');
+            const prevBtn = document.querySelector('.nav-button.prev');
+            const nextBtn = document.querySelector('.nav-button.next');
+
+            // Ẩn trang hiện tại
+            pages[currentPage].classList.remove('active');
+            pages[currentPage].classList.add('hidden');
+            indicators[currentPage].classList.remove('active');
+
+            // Chuyển trang
+            currentPage += direction;
+
+            // Giới hạn trang
+            if (currentPage < 0) currentPage = 0;
+            if (currentPage >= totalPages) currentPage = totalPages - 1;
+
+            // Hiển thị trang mới
+            pages[currentPage].classList.remove('hidden');
+            pages[currentPage].classList.add('active');
+            indicators[currentPage].classList.add('active');
+
+            // Hiển thị/ẩn nút điều hướng
+            if (currentPage === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (currentPage === totalPages - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        // Click vào điểm chỉ báo để chuyển trang
+        document.querySelectorAll('.indicator-dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const direction = index > currentPage ? 1 : -1;
+                const steps = Math.abs(index - currentPage);
+                for (let i = 0; i < steps; i++) {
+                    setTimeout(() => changePage(direction), i * 100);
+                }
+            });
+        });
+
+        // Phím mũi tên để điều hướng
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changePage(-1);
+            if (e.key === 'ArrowRight') changePage(1);
+        });
+
+        // Hàm xử lý khi click "Có"
+        function showYesMessage() {
+            alert('💖 Cảm ơn em rất nhiều! Anh hạnh phúc vô cùng! Anh sẽ luôn yêu thương và chăm sóc em! 💕');
+        }
+
+        // Hàm xử lý khi click "Để em suy nghĩ"
+        function showNoMessage() {
+            alert('💭 Không sao cả em, anh sẽ kiên nhẫn chờ đợi. Anh hy vọng em sẽ suy nghĩ kỹ và cho anh một cơ hội! 💕');
+        }
+    </script>
+</body>
+
+</html>
